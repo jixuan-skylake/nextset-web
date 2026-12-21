@@ -4,15 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>轻健 NextSet — 专注力量训练与三维发力指导</title>
-  <meta name="description" content="轻健（NextSet）：刻度拨盘记组、三维半解剖发力示范、正背面肌群覆盖图与 Apple Watch 协同的力量训练记录应用。" />
+  <meta name="description" content="轻健（NextSet）：单手刻度拨盘记组、395 项动作与有氧示范、拍器械找动作、正背面肌群覆盖与训练记录迁移工具。现已提供 Android 安装包下载。" />
   <style>
     :root {
       --bg: #0B0E14;
+      --surface: #131822;
       --text: #F2F4F8;
       --muted: #949CAB;
       --subtle: #5E6675;
       --line: rgba(255, 255, 255, 0.08);
-      --accent: #F46E49;
+      --accent: #F0592E;
+      --accent-hover: #FB6B42;
     }
     * { box-sizing: border-box; }
     body {
@@ -24,16 +26,17 @@
       -webkit-font-smoothing: antialiased;
     }
     .wrap {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 56px 24px 88px;
+      padding: 48px 24px 88px;
     }
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 16px;
-      padding-bottom: 32px;
+      padding-bottom: 28px;
       border-bottom: 1px solid var(--line);
     }
     .brand {
@@ -56,6 +59,7 @@
     }
     nav {
       display: flex;
+      align-items: center;
       gap: 20px;
       font-size: 14px;
     }
@@ -66,17 +70,130 @@
     nav a:hover {
       color: var(--text);
     }
+    .lang-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font: inherit;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .lang-btn:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    .hero {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 40px;
+      padding: 48px 0 44px;
+    }
+    .hero-main {
+      flex: 1;
+      min-width: 0;
+    }
     h1 {
-      font-size: 34px;
-      line-height: 1.25;
+      font-size: 36px;
+      line-height: 1.22;
       font-weight: 600;
-      margin: 48px 0 16px;
+      margin: 0 0 16px;
       letter-spacing: -0.02em;
     }
     .lead {
       font-size: 17px;
       color: var(--muted);
-      margin: 0 0 40px;
+      margin: 0 0 32px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 13px 22px;
+      border-radius: 10px;
+      min-height: 48px;
+      transition: background 0.15s ease;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+    .btn-primary svg, .btn-disabled svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .btn-disabled {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--subtle);
+      font-size: 15px;
+      font-weight: 500;
+      padding: 13px 18px;
+      border-radius: 10px;
+      min-height: 48px;
+      user-select: none;
+    }
+    .release-note {
+      margin: 16px 0 0;
+      font-size: 13.5px;
+      color: var(--subtle);
+    }
+    .checksum {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--subtle);
+    }
+    .checksum summary {
+      cursor: pointer;
+      display: inline-block;
+    }
+    .checksum summary:hover {
+      color: var(--muted);
+    }
+    .checksum code {
+      display: block;
+      margin-top: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+      word-break: break-all;
+    }
+    .qr-col {
+      width: 128px;
+      flex-shrink: 0;
+      text-align: center;
+      padding-top: 4px;
+    }
+    .qr-col svg {
+      width: 116px;
+      height: 116px;
+      display: block;
+      margin: 0 auto 8px;
+      border-radius: 8px;
+    }
+    .qr-caption {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--subtle);
+      margin: 0;
     }
     section {
       padding: 28px 0;
@@ -110,6 +227,15 @@
       margin-right: 18px;
     }
     footer a:hover { color: var(--text); }
+    [data-lang="en"] { display: none; }
+    html[lang="en"] [data-lang="zh"] { display: none; }
+    html[lang="en"] [data-lang="en"] { display: revert; }
+    @media (max-width: 620px) {
+      .hero { flex-direction: column; padding: 36px 0 32px; gap: 24px; }
+      h1 { font-size: 30px; }
+      .actions { flex-direction: column; align-items: stretch; }
+      .qr-col { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -126,47 +252,149 @@
             <rect x="18" y="-19" width="10" height="38" rx="5" fill="#FB7348" />
           </g>
         </svg>
-        <span class="brand-title">轻健 NextSet</span>
+        <span class="brand-title"><span data-lang="zh">轻健 NextSet</span><span data-lang="en">NextSet</span></span>
       </a>
       <nav>
-        <a href="./support/">技术支持</a>
-        <a href="./privacy/">隐私政策</a>
-        <a href="./terms/">用户协议</a>
+        <a href="./support/"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span></a>
+        <a href="./privacy/"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy</span></a>
+        <a href="./terms/"><span data-lang="zh">用户协议</span><span data-lang="en">Terms</span></a>
+        <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch language">English</button>
       </nav>
     </header>
 
-    <h1>专注每一次发力与记录</h1>
-    <p class="lead">轻健（NextSet）是一款面向力量训练者的记录与指导工具。无需注册即可在离线环境下排课、记组、查看三维半解剖发力示范与全身肌群覆盖变化。</p>
+    <div class="hero">
+      <div class="hero-main">
+        <h1>
+          <span data-lang="zh">专注每一次发力与记录</span>
+          <span data-lang="en">Focused strength tracking and muscle guidance</span>
+        </h1>
+        <p class="lead">
+          <span data-lang="zh">轻健（NextSet）面向日常力量与有氧训练：单手刻度拨盘记组、下一组重量与次数递进建议、三维半解剖发力示范，以及全身正背面肌群覆盖追踪。</span>
+          <span data-lang="en">NextSet is built for distraction-free workouts: one-hand dial logging, next-set weight and rep progression, 3D anatomical muscle demonstrations, and front-and-back muscle coverage tracking.</span>
+        </p>
+
+        <div class="actions">
+          <a class="btn-primary" id="android-download" href="https://skylakelab.com/next-set/downloads/NextSet-latest.apk" download="NextSet-0.2.6-b11.apk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12" />
+              <path d="m7 10 5 5 5-5" />
+              <path d="M5 21h14" />
+            </svg>
+            <span data-lang="zh">下载 Android 安装包</span>
+            <span data-lang="en">Download for Android (APK)</span>
+          </a>
+
+          <span class="btn-disabled" aria-disabled="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08ZM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25Z" />
+            </svg>
+            <span data-lang="zh">iOS 版即将上线（App Store）</span>
+            <span data-lang="en">iOS Coming Soon on App Store</span>
+          </span>
+        </div>
+
+        <p class="release-note">
+          <span data-lang="zh">版本 0.2.6 (Build 11) · 支持 Android 7.0 及以上 · 安装包约 122 MB</span>
+          <span data-lang="en">Version 0.2.6 (Build 11) · Requires Android 7.0 or later · 122 MB universal package</span>
+        </p>
+
+        <details class="checksum">
+          <summary>
+            <span data-lang="zh">查看安装包校验指纹</span>
+            <span data-lang="en">Package verification checksum</span>
+          </summary>
+          <code id="apk-sha256">SHA-256: a8208a537443f55927f1b368bddce11e7b47fe67d030e2deeeeac3ce61603c28</code>
+        </details>
+      </div>
+
+      <div class="qr-col" aria-hidden="true">
+        <svg viewBox="0 0 39 39" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><rect width="39" height="39" rx="2.5" fill="#F4F6FA"/><path d="M3,3h1v1h-1zM4,3h1v1h-1zM5,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM8,3h1v1h-1zM9,3h1v1h-1zM16,3h1v1h-1zM19,3h1v1h-1zM21,3h1v1h-1zM22,3h1v1h-1zM23,3h1v1h-1zM26,3h1v1h-1zM29,3h1v1h-1zM30,3h1v1h-1zM31,3h1v1h-1zM32,3h1v1h-1zM33,3h1v1h-1zM34,3h1v1h-1zM35,3h1v1h-1zM3,4h1v1h-1zM9,4h1v1h-1zM15,4h1v1h-1zM16,4h1v1h-1zM17,4h1v1h-1zM18,4h1v1h-1zM19,4h1v1h-1zM23,4h1v1h-1zM24,4h1v1h-1zM29,4h1v1h-1zM35,4h1v1h-1zM3,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1zM9,5h1v1h-1zM11,5h1v1h-1zM15,5h1v1h-1zM16,5h1v1h-1zM21,5h1v1h-1zM22,5h1v1h-1zM23,5h1v1h-1zM24,5h1v1h-1zM27,5h1v1h-1zM29,5h1v1h-1zM31,5h1v1h-1zM32,5h1v1h-1zM33,5h1v1h-1zM35,5h1v1h-1zM3,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM9,6h1v1h-1zM11,6h1v1h-1zM14,6h1v1h-1zM17,6h1v1h-1zM18,6h1v1h-1zM20,6h1v1h-1zM22,6h1v1h-1zM23,6h1v1h-1zM25,6h1v1h-1zM29,6h1v1h-1zM31,6h1v1h-1zM32,6h1v1h-1zM33,6h1v1h-1zM35,6h1v1h-1zM3,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM9,7h1v1h-1zM11,7h1v1h-1zM12,7h1v1h-1zM13,7h1v1h-1zM14,7h1v1h-1zM18,7h1v1h-1zM20,7h1v1h-1zM21,7h1v1h-1zM22,7h1v1h-1zM23,7h1v1h-1zM25,7h1v1h-1zM26,7h1v1h-1zM29,7h1v1h-1zM31,7h1v1h-1zM32,7h1v1h-1zM33,7h1v1h-1zM35,7h1v1h-1zM3,8h1v1h-1zM9,8h1v1h-1zM11,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM17,8h1v1h-1zM18,8h1v1h-1zM19,8h1v1h-1zM23,8h1v1h-1zM29,8h1v1h-1zM35,8h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1zM8,9h1v1h-1zM9,9h1v1h-1zM11,9h1v1h-1zM13,9h1v1h-1zM15,9h1v1h-1zM17,9h1v1h-1zM19,9h1v1h-1zM21,9h1v1h-1zM23,9h1v1h-1zM25,9h1v1h-1zM27,9h1v1h-1zM29,9h1v1h-1zM30,9h1v1h-1zM31,9h1v1h-1zM32,9h1v1h-1zM33,9h1v1h-1zM34,9h1v1h-1zM35,9h1v1h-1zM11,10h1v1h-1zM12,10h1v1h-1zM17,10h1v1h-1zM24,10h1v1h-1zM25,10h1v1h-1zM3,11h1v1h-1zM5,11h1v1h-1zM6,11h1v1h-1zM7,11h1v1h-1zM8,11h1v1h-1zM9,11h1v1h-1zM12,11h1v1h-1zM15,11h1v1h-1zM16,11h1v1h-1zM17,11h1v1h-1zM19,11h1v1h-1zM20,11h1v1h-1zM21,11h1v1h-1zM25,11h1v1h-1zM27,11h1v1h-1zM29,11h1v1h-1zM30,11h1v1h-1zM31,11h1v1h-1zM32,11h1v1h-1zM33,11h1v1h-1zM4,12h1v1h-1zM10,12h1v1h-1zM13,12h1v1h-1zM15,12h1v1h-1zM17,12h1v1h-1zM19,12h1v1h-1zM21,12h1v1h-1zM22,12h1v1h-1zM23,12h1v1h-1zM24,12h1v1h-1zM26,12h1v1h-1zM29,12h1v1h-1zM30,12h1v1h-1zM32,12h1v1h-1zM33,12h1v1h-1zM35,12h1v1h-1zM3,13h1v1h-1zM4,13h1v1h-1zM7,13h1v1h-1zM9,13h1v1h-1zM10,13h1v1h-1zM11,13h1v1h-1zM12,13h1v1h-1zM15,13h1v1h-1zM18,13h1v1h-1zM19,13h1v1h-1zM23,13h1v1h-1zM24,13h1v1h-1zM25,13h1v1h-1zM27,13h1v1h-1zM31,13h1v1h-1zM33,13h1v1h-1zM34,13h1v1h-1zM3,14h1v1h-1zM4,14h1v1h-1zM7,14h1v1h-1zM10,14h1v1h-1zM11,14h1v1h-1zM12,14h1v1h-1zM13,14h1v1h-1zM14,14h1v1h-1zM15,14h1v1h-1zM17,14h1v1h-1zM18,14h1v1h-1zM19,14h1v1h-1zM22,14h1v1h-1zM24,14h1v1h-1zM28,14h1v1h-1zM31,14h1v1h-1zM32,14h1v1h-1zM33,14h1v1h-1zM3,15h1v1h-1zM4,15h1v1h-1zM6,15h1v1h-1zM9,15h1v1h-1zM10,15h1v1h-1zM20,15h1v1h-1zM24,15h1v1h-1zM25,15h1v1h-1zM26,15h1v1h-1zM27,15h1v1h-1zM28,15h1v1h-1zM30,15h1v1h-1zM31,15h1v1h-1zM32,15h1v1h-1zM34,15h1v1h-1zM4,16h1v1h-1zM5,16h1v1h-1zM7,16h1v1h-1zM8,16h1v1h-1zM12,16h1v1h-1zM13,16h1v1h-1zM17,16h1v1h-1zM19,16h1v1h-1zM20,16h1v1h-1zM22,16h1v1h-1zM23,16h1v1h-1zM24,16h1v1h-1zM25,16h1v1h-1zM26,16h1v1h-1zM29,16h1v1h-1zM32,16h1v1h-1zM34,16h1v1h-1zM35,16h1v1h-1zM4,17h1v1h-1zM6,17h1v1h-1zM7,17h1v1h-1zM9,17h1v1h-1zM10,17h1v1h-1zM11,17h1v1h-1zM13,17h1v1h-1zM14,17h1v1h-1zM16,17h1v1h-1zM18,17h1v1h-1zM20,17h1v1h-1zM24,17h1v1h-1zM25,17h1v1h-1zM27,17h1v1h-1zM28,17h1v1h-1zM29,17h1v1h-1zM31,17h1v1h-1zM32,17h1v1h-1zM34,17h1v1h-1zM4,18h1v1h-1zM5,18h1v1h-1zM11,18h1v1h-1zM13,18h1v1h-1zM14,18h1v1h-1zM18,18h1v1h-1zM23,18h1v1h-1zM24,18h1v1h-1zM25,18h1v1h-1zM26,18h1v1h-1zM28,18h1v1h-1zM29,18h1v1h-1zM31,18h1v1h-1zM32,18h1v1h-1zM33,18h1v1h-1zM4,19h1v1h-1zM5,19h1v1h-1zM7,19h1v1h-1zM9,19h1v1h-1zM10,19h1v1h-1zM12,19h1v1h-1zM13,19h1v1h-1zM15,19h1v1h-1zM16,19h1v1h-1zM18,19h1v1h-1zM20,19h1v1h-1zM22,19h1v1h-1zM25,19h1v1h-1zM26,19h1v1h-1zM27,19h1v1h-1zM28,19h1v1h-1zM30,19h1v1h-1zM31,19h1v1h-1zM32,19h1v1h-1zM35,19h1v1h-1zM5,20h1v1h-1zM6,20h1v1h-1zM8,20h1v1h-1zM12,20h1v1h-1zM13,20h1v1h-1zM14,20h1v1h-1zM15,20h1v1h-1zM21,20h1v1h-1zM22,20h1v1h-1zM23,20h1v1h-1zM24,20h1v1h-1zM26,20h1v1h-1zM28,20h1v1h-1zM29,20h1v1h-1zM30,20h1v1h-1zM32,20h1v1h-1zM33,20h1v1h-1zM35,20h1v1h-1zM3,21h1v1h-1zM4,21h1v1h-1zM5,21h1v1h-1zM6,21h1v1h-1zM9,21h1v1h-1zM11,21h1v1h-1zM14,21h1v1h-1zM15,21h1v1h-1zM17,21h1v1h-1zM18,21h1v1h-1zM20,21h1v1h-1zM21,21h1v1h-1zM28,21h1v1h-1zM30,21h1v1h-1zM31,21h1v1h-1zM33,21h1v1h-1zM34,21h1v1h-1zM4,22h1v1h-1zM7,22h1v1h-1zM10,22h1v1h-1zM11,22h1v1h-1zM14,22h1v1h-1zM15,22h1v1h-1zM16,22h1v1h-1zM17,22h1v1h-1zM18,22h1v1h-1zM19,22h1v1h-1zM22,22h1v1h-1zM23,22h1v1h-1zM24,22h1v1h-1zM25,22h1v1h-1zM27,22h1v1h-1zM30,22h1v1h-1zM31,22h1v1h-1zM32,22h1v1h-1zM33,22h1v1h-1zM34,22h1v1h-1zM35,22h1v1h-1zM4,23h1v1h-1zM5,23h1v1h-1zM6,23h1v1h-1zM8,23h1v1h-1zM9,23h1v1h-1zM14,23h1v1h-1zM17,23h1v1h-1zM18,23h1v1h-1zM19,23h1v1h-1zM20,23h1v1h-1zM22,23h1v1h-1zM25,23h1v1h-1zM26,23h1v1h-1zM27,23h1v1h-1zM28,23h1v1h-1zM30,23h1v1h-1zM31,23h1v1h-1zM32,23h1v1h-1zM34,23h1v1h-1zM35,23h1v1h-1zM3,24h1v1h-1zM5,24h1v1h-1zM8,24h1v1h-1zM14,24h1v1h-1zM15,24h1v1h-1zM16,24h1v1h-1zM17,24h1v1h-1zM19,24h1v1h-1zM20,24h1v1h-1zM22,24h1v1h-1zM23,24h1v1h-1zM28,24h1v1h-1zM29,24h1v1h-1zM32,24h1v1h-1zM33,24h1v1h-1zM35,24h1v1h-1zM3,25h1v1h-1zM7,25h1v1h-1zM8,25h1v1h-1zM9,25h1v1h-1zM11,25h1v1h-1zM12,25h1v1h-1zM13,25h1v1h-1zM14,25h1v1h-1zM15,25h1v1h-1zM16,25h1v1h-1zM17,25h1v1h-1zM18,25h1v1h-1zM19,25h1v1h-1zM20,25h1v1h-1zM23,25h1v1h-1zM24,25h1v1h-1zM25,25h1v1h-1zM30,25h1v1h-1zM32,25h1v1h-1zM34,25h1v1h-1zM3,26h1v1h-1zM5,26h1v1h-1zM6,26h1v1h-1zM7,26h1v1h-1zM13,26h1v1h-1zM15,26h1v1h-1zM17,26h1v1h-1zM18,26h1v1h-1zM21,26h1v1h-1zM23,26h1v1h-1zM24,26h1v1h-1zM26,26h1v1h-1zM28,26h1v1h-1zM29,26h1v1h-1zM31,26h1v1h-1zM32,26h1v1h-1zM33,26h1v1h-1zM3,27h1v1h-1zM6,27h1v1h-1zM7,27h1v1h-1zM8,27h1v1h-1zM9,27h1v1h-1zM10,27h1v1h-1zM12,27h1v1h-1zM13,27h1v1h-1zM16,27h1v1h-1zM17,27h1v1h-1zM18,27h1v1h-1zM19,27h1v1h-1zM20,27h1v1h-1zM22,27h1v1h-1zM25,27h1v1h-1zM26,27h1v1h-1zM27,27h1v1h-1zM28,27h1v1h-1zM29,27h1v1h-1zM30,27h1v1h-1zM31,27h1v1h-1zM34,27h1v1h-1zM35,27h1v1h-1zM11,28h1v1h-1zM15,28h1v1h-1zM16,28h1v1h-1zM17,28h1v1h-1zM19,28h1v1h-1zM21,28h1v1h-1zM22,28h1v1h-1zM24,28h1v1h-1zM26,28h1v1h-1zM27,28h1v1h-1zM31,28h1v1h-1zM33,28h1v1h-1zM35,28h1v1h-1zM3,29h1v1h-1zM4,29h1v1h-1zM5,29h1v1h-1zM6,29h1v1h-1zM7,29h1v1h-1zM8,29h1v1h-1zM9,29h1v1h-1zM13,29h1v1h-1zM14,29h1v1h-1zM17,29h1v1h-1zM18,29h1v1h-1zM24,29h1v1h-1zM25,29h1v1h-1zM26,29h1v1h-1zM27,29h1v1h-1zM29,29h1v1h-1zM31,29h1v1h-1zM33,29h1v1h-1zM3,30h1v1h-1zM9,30h1v1h-1zM11,30h1v1h-1zM13,30h1v1h-1zM14,30h1v1h-1zM15,30h1v1h-1zM16,30h1v1h-1zM18,30h1v1h-1zM21,30h1v1h-1zM22,30h1v1h-1zM24,30h1v1h-1zM25,30h1v1h-1zM26,30h1v1h-1zM27,30h1v1h-1zM31,30h1v1h-1zM32,30h1v1h-1zM33,30h1v1h-1zM3,31h1v1h-1zM5,31h1v1h-1zM6,31h1v1h-1zM7,31h1v1h-1zM9,31h1v1h-1zM11,31h1v1h-1zM13,31h1v1h-1zM15,31h1v1h-1zM16,31h1v1h-1zM17,31h1v1h-1zM20,31h1v1h-1zM21,31h1v1h-1zM25,31h1v1h-1zM27,31h1v1h-1zM28,31h1v1h-1zM29,31h1v1h-1zM30,31h1v1h-1zM31,31h1v1h-1zM32,31h1v1h-1zM34,31h1v1h-1zM3,32h1v1h-1zM5,32h1v1h-1zM6,32h1v1h-1zM7,32h1v1h-1zM9,32h1v1h-1zM11,32h1v1h-1zM12,32h1v1h-1zM13,32h1v1h-1zM14,32h1v1h-1zM15,32h1v1h-1zM16,32h1v1h-1zM17,32h1v1h-1zM19,32h1v1h-1zM21,32h1v1h-1zM22,32h1v1h-1zM24,32h1v1h-1zM25,32h1v1h-1zM26,32h1v1h-1zM28,32h1v1h-1zM31,32h1v1h-1zM32,32h1v1h-1zM34,32h1v1h-1zM35,32h1v1h-1zM3,33h1v1h-1zM5,33h1v1h-1zM6,33h1v1h-1zM7,33h1v1h-1zM9,33h1v1h-1zM11,33h1v1h-1zM13,33h1v1h-1zM14,33h1v1h-1zM18,33h1v1h-1zM24,33h1v1h-1zM29,33h1v1h-1zM30,33h1v1h-1zM3,34h1v1h-1zM9,34h1v1h-1zM13,34h1v1h-1zM16,34h1v1h-1zM17,34h1v1h-1zM19,34h1v1h-1zM23,34h1v1h-1zM24,34h1v1h-1zM25,34h1v1h-1zM31,34h1v1h-1zM32,34h1v1h-1zM33,34h1v1h-1zM3,35h1v1h-1zM4,35h1v1h-1zM5,35h1v1h-1zM6,35h1v1h-1zM7,35h1v1h-1zM8,35h1v1h-1zM9,35h1v1h-1zM11,35h1v1h-1zM13,35h1v1h-1zM16,35h1v1h-1zM17,35h1v1h-1zM19,35h1v1h-1zM20,35h1v1h-1zM25,35h1v1h-1zM27,35h1v1h-1zM28,35h1v1h-1zM29,35h1v1h-1zM30,35h1v1h-1zM34,35h1v1h-1z" fill="#0B0E14"/></svg>
+        <p class="qr-caption">
+          <span data-lang="zh">Android 手机扫码下载</span>
+          <span data-lang="en">Scan on Android to download</span>
+        </p>
+      </div>
+    </div>
 
     <section>
-      <h2>单手刻度拨盘与组间计时</h2>
-      <p>针对单手持握与出汗场景设计的连续刻度拨盘，滑动即可调整每组重量、次数与组类型。下滑查看课表时，休息倒计时自动收起置于顶部，随时加减 15 秒。</p>
+      <h2>
+        <span data-lang="zh">单手刻度拨盘与下一组递进建议</span>
+        <span data-lang="en">One-hand dial logging &amp; next-set progression</span>
+      </h2>
+      <p>
+        <span data-lang="zh">针对单手持握与出汗场景设计的双列刻度拨盘，滑动即可调整每组重量、次数与组类型。完成一组后自动结合实际表现给出下一组建议，下滑查看课表时休息倒计时自动收起至顶部。</span>
+        <span data-lang="en">Designed for sweaty, one-handed gym sessions: flick the dual-column dial to log weight, reps, and set types. Each completed set informs your next-set target while the rest timer stays pinned cleanly at the top.</span>
+      </p>
     </section>
 
     <section>
-      <h2>三维半解剖动作指导与器械快筛</h2>
-      <p>内置 90 个常见力量训练动作的半解剖发力示范与动作节拍拆解，标明主动发力肌群与具体器械配置；训练途中器械被占用时，可同部位抽屉展开直接替换动作。</p>
+      <h2>
+        <span data-lang="zh">395 项力量与有氧动作库 · 拍器械找动作</span>
+        <span data-lang="en">395 strength &amp; cardio exercises · Snap to find machines</span>
+      </h2>
+      <p>
+        <span data-lang="zh">覆盖健身房常见高低支点固定器械、杠铃哑铃、绳索及 17 类有氧项目，提供三维半解剖发力示范与原速节拍拆解。遇到陌生器械时可直接拍照定位对应动作，器械被占用时抽屉展开即刻同部位替换。</span>
+        <span data-lang="en">Covers commercial gym machines across pivot variations, free weights, cables, and 17 cardio modalities with 3D anatomical muscle demonstrations. Snap a photo of unfamiliar gym equipment to jump straight to matching exercises or swap occupied stations on the spot.</span>
+      </p>
     </section>
 
     <section>
-      <h2>个性化排课与关节友好替换</h2>
-      <p>根据训练场地、器械倾向、训练经验与肩、肘腕、腰背、膝、踝、颈部不适情况生成周训练计划，支持每一组独立设置热身组、正式组、递减组与力竭组。</p>
+      <h2>
+        <span data-lang="zh">每周 1 至 7 天灵活排课与关节避让</span>
+        <span data-lang="en">Flexible 1–7 day scheduling &amp; joint-friendly substitutions</span>
+      </h2>
+      <p>
+        <span data-lang="zh">支持每周 1 至 7 天自由设定训练频次、全选或侧重强化任意肌群部位，并根据场地条件与肩、肘腕、腰背、膝、踝、颈部不适自动避开高负荷动作；临时休息也可在今日页直接跳过当日安排。</span>
+        <span data-lang="en">Schedule 1 to 7 training days per week, target specific or all six muscle groups, and automatically filter out movements that aggravate shoulder, wrist, lower-back, knee, ankle, or neck discomfort—with one-tap day skipping whenever life gets busy.</span>
+      </p>
     </section>
 
     <section>
-      <h2>正背面肌群覆盖与 Apple Watch 协同</h2>
-      <p>提供暖珊瑚与冰川蓝两套配色方案以及四款可自由切换的桌面图标，直观呈现近期正背面细化肌群的训练覆盖与容量趋势。主动连接 Apple 健康后，可在训练报告中查看手表记录的平均心率、最高心率与活动消耗，并将力量训练同步至健身圆环。</p>
+      <h2>
+        <span data-lang="zh">外部训练记录迁移与肌群覆盖追踪</span>
+        <span data-lang="en">Workout history import &amp; full-body muscle coverage</span>
+      </h2>
+      <p>
+        <span data-lang="zh">支持将以往整理在其他应用或文档中的历史训练记录直接解析导入，支持逐日核对与整批撤回；配合正背面细化肌群图与容量趋势，直观掌握每周各部位训练分布与有氧消耗。</span>
+        <span data-lang="en">Bring existing workout logs from spreadsheets, notes, or exported files with day-by-day verification and one-tap batch rollback. Track weekly volume distribution and cardio expenditure across detailed front-and-back muscle maps.</span>
+      </p>
     </section>
 
     <footer>
       <div>
-        <a href="./privacy/">隐私政策</a>
-        <a href="./terms/">用户协议</a>
-        <a href="./support/">技术支持</a>
+        <a href="./privacy/"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy</span></a>
+        <a href="./terms/"><span data-lang="zh">用户协议</span><span data-lang="en">Terms</span></a>
+        <a href="./support/"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span></a>
         <a href="mailto:ljx979061854@gmail.com">ljx979061854@gmail.com</a>
       </div>
       <div>© 2026 Jixuan Liu</div>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("lang-toggle");
+      function applyLang(lang) {
+        root.lang = lang === "en" ? "en" : "zh-CN";
+        if (btn) btn.textContent = lang === "en" ? "中文" : "English";
+        document.title = lang === "en"
+          ? "NextSet — Focused Strength Tracking & 3D Muscle Guidance"
+          : "轻健 NextSet — 专注力量训练与三维发力指导";
+      }
+      var saved = "";
+      try { saved = localStorage.getItem("nextset_web_lang") || ""; } catch (e) {}
+      var query = new URLSearchParams(window.location.search).get("lang");
+      var initial = query || saved || ((navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en");
+      applyLang(initial);
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var next = root.lang === "en" ? "zh" : "en";
+          try { localStorage.setItem("nextset_web_lang", next); } catch (e) {}
+          applyLang(next);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
