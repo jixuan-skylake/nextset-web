@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>技术支持 — 轻健 NextSet</title>
-  <meta name="description" content="轻健（NextSet）使用帮助、安装说明、常见问题与开发者联系方式。" />
+  <title>Support &amp; FAQ — NextSet (轻健)</title>
+  <meta name="description" content="NextSet (轻健) help guide, FAQ, offline gym logging, history import, Apple Health sync, and developer contact." />
   <style>
     :root {
       --bg: #0B0E14;
@@ -25,16 +25,21 @@
     .wrap { max-width: 720px; margin: 0 auto; padding: 48px 24px 88px; }
     header {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 16px; padding-bottom: 28px; border-bottom: 1px solid var(--line);
+      flex-wrap: wrap; gap: 16px; padding-bottom: 28px; border-bottom: 1px solid var(--line);
     }
     .brand {
       display: flex; align-items: center; gap: 12px;
       text-decoration: none; color: var(--text); font-size: 18px; font-weight: 600;
     }
-    .brand svg { width: 36px; height: 36px; border-radius: 9px; }
-    nav { display: flex; gap: 20px; font-size: 14px; }
+    .brand svg { width: 36px; height: 36px; border-radius: 9px; flex-shrink: 0; }
+    nav { display: flex; align-items: center; gap: 20px; font-size: 14px; }
     nav a { color: var(--muted); text-decoration: none; }
     nav a:hover { color: var(--text); }
+    .lang-btn {
+      background: transparent; border: 1px solid var(--line); color: var(--muted);
+      font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 6px; cursor: pointer;
+    }
+    .lang-btn:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.2); }
     h1 { font-size: 30px; font-weight: 600; margin: 40px 0 12px; letter-spacing: -0.02em; }
     .lead { font-size: 16px; color: var(--muted); margin: 0 0 36px; }
     section { padding: 24px 0; border-top: 1px solid var(--line); }
@@ -48,6 +53,10 @@
       justify-content: space-between; gap: 12px;
     }
     footer a { color: var(--muted); text-decoration: none; margin-right: 16px; }
+    footer a:hover { color: var(--text); }
+    [data-lang="en"] { display: none; }
+    html[lang="en"] [data-lang="zh"] { display: none; }
+    html[lang="en"] [data-lang="en"] { display: revert; }
   </style>
 </head>
 <body>
@@ -64,67 +73,141 @@
             <rect x="18" y="-19" width="10" height="38" rx="5" fill="#FB7348" />
           </g>
         </svg>
-        <span>轻健 NextSet</span>
+        <span><span data-lang="zh">轻健 NextSet</span><span data-lang="en">NextSet</span></span>
       </a>
       <nav>
-        <a href="../">首页</a>
-        <a href="../privacy/">隐私政策</a>
-        <a href="../terms/">用户协议</a>
+        <a href="../"><span data-lang="zh">首页</span><span data-lang="en">Home</span></a>
+        <a href="../privacy/"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy</span></a>
+        <a href="../terms/"><span data-lang="zh">用户协议</span><span data-lang="en">Terms</span></a>
+        <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch language">English</button>
       </nav>
     </header>
 
-    <h1>技术支持与常见问题</h1>
-    <p class="lead">如在使用轻健（NextSet）过程中遇到问题或有改进建议，请发送邮件至 <a href="mailto:ljx979061854@gmail.com">ljx979061854@gmail.com</a>，我们通常会在 1 至 2 个工作日内回复。</p>
+    <div data-lang="zh">
+      <h1>技术支持与常见问题</h1>
+      <p class="lead">如在使用轻健（NextSet）过程中遇到问题或有改进建议，请发送邮件至 <a href="mailto:ljx979061854@gmail.com">ljx979061854@gmail.com</a>，我们通常会在 1 至 2 个工作日内回复。</p>
 
-    <section>
-      <h2>如何下载与安装 Android 版本？</h2>
-      <p>在首页点按「下载 Android 安装包」获取最新正式签名 APK（支持 Android 7.0 及以上设备），下载完成后在系统通知栏或浏览器的「下载内容」中点按打开，按系统提示允许浏览器安装即可。iOS 版本正在准备上架 App Store，发布后将在首页同步开放。</p>
-    </section>
+      <section>
+        <h2>如何切换应用界面语言或重量单位（kg / lb）？</h2>
+        <p>轻健默认跟随你的手机系统语言（中文系统显示简体中文，其他语言系统显示英文）。你也可以随时在欢迎页右上角或「我的 → 语言」中切换为「跟随系统 / 简体中文 / English」，无需重启即可生效；重量单位可在「我的」页随时切换公斤（kg）或磅（lb）。</p>
+      </section>
 
-    <section>
-      <h2>健身房信号不好时能正常记录训练吗？</h2>
-      <p>首次进入应用完成账号登录后，你的训练计划、每组重量次数记录与休息计时均默认保存在设备本机，在地下室或无网络信号的健身房也可正常完成整场训练，网络恢复后可同步至账号云端。</p>
-    </section>
+      <section>
+        <h2>健身房信号不好时能正常记录训练吗？</h2>
+        <p>首次进入应用完成账号登录后，你的训练计划、每组重量次数记录与休息计时均默认保存在设备本机，在地下室或无网络信号的健身房也可正常完成整场训练，网络恢复后可同步至账号云端。</p>
+      </section>
 
-    <section>
-      <h2>如何把以前记在其他软件或文档里的训练记录导进来？</h2>
-      <p>打开「我的 → 导入外部训练记录」，选择你导出的文件或总结文本，确认解析并逐日核对后即可导入历史力量与有氧记录；导入后如发现有误，可随时整批撤回，不会污染你手工记录的训练。</p>
-    </section>
+      <section>
+        <h2>遇到不认识的器械，怎么快速找到动作示范？</h2>
+        <p>在「今天」页或换动作抽屉点按「拍器械」，对准固定器械拍一张照片即可定位对应的器械工位与可选动作变式，并查看三维半解剖发力部位与原速拆解视频。</p>
+      </section>
 
-    <section>
-      <h2>如何单独修改某一组的热身或正式组重量？</h2>
-      <p>在「计划」页或训练进行中，点按对应动作即可展开所有组次；点按任意一组可直接在行内用刻度拨盘调整重量、次数或切换组类型（首组可设为热身组，其余组可设为正式组、递减组或力竭组）。</p>
-    </section>
+      <section>
+        <h2>如何把以前记在其他软件或文档里的训练记录导进来？</h2>
+        <p>打开「我的 → 导入外部训练记录」，选择你导出的表格文件或总结文本，预览并逐日核对后即可导入历史力量与有氧记录；导入后如发现有误，可随时在「数据 → 记录 → 导入记录」中整批撤回，不会影响手工记录的训练。</p>
+      </section>
 
-    <section>
-      <h2>如何更换应用桌面图标？</h2>
-      <p>打开「我的」页面，在「外观」区域即可从纯净白、温润白瓷、曜石暗夜、活力暖橙四款图标中点按切换。</p>
-    </section>
+      <section>
+        <h2>如何单独修改某一组的热身或正式组重量？</h2>
+        <p>在「计划」页或训练进行中，点按对应动作即可展开所有组次；点按任意一组可直接在行内用刻度拨盘调整重量、次数或切换组类型（首组可设为热身组，其余组可设为正式组、递减组或力竭组）。</p>
+      </section>
 
-    <section>
-      <h2>如何连接或关闭健康与手表数据？</h2>
-      <p>打开「我的」中的健康连接设置，按系统授权提示允许读取与写入后，可在训练报告中查看训练时段的平均心率、最高心率与活动消耗。你也可以随时在同一页面关闭同步或断开连接。</p>
-    </section>
+      <section>
+        <h2>如何连接或关闭 Apple 健康与手表数据？</h2>
+        <p>打开「我的 → Apple 健康与 Watch」，按系统授权提示允许读取与写入后，可在训练报告中查看训练时段的平均心率、最高心率与活动消耗，并将完成的训练写入健身圆环。你也可以随时在同一页面关闭同步或断开连接。</p>
+      </section>
 
-    <section>
-      <h2>如何导出训练记录、清除本机数据或注销账号？</h2>
-      <p>打开「我的 → 账号与数据」：点按「导出训练记录」可将全部历史训练导出为表格文件；点按「清除本机数据」可清空本机记录；点按「注销账号」可清除全部本机数据并删除已登录的云端账号数据。</p>
-    </section>
+      <section>
+        <h2>如何导出训练记录、清除本机数据或注销账号？</h2>
+        <p>打开「我的 → 账号与数据」：点按「导出训练记录」可将全部历史训练导出为 CSV 表格文件；点按「清除本机数据」可清空本机记录；点按「注销账号」可清除全部本机数据并立即删除已登录的云端账号与同步数据。</p>
+      </section>
 
-    <section>
-      <h2>联系开发者</h2>
-      <p>开发者：Jixuan Liu</p>
-      <p>支持与反馈邮箱：<a href="mailto:ljx979061854@gmail.com">ljx979061854@gmail.com</a></p>
-    </section>
+      <section>
+        <h2>联系开发者</h2>
+        <p>团队 / 开发者：Skylake Lab（Jixuan Liu）</p>
+        <p>支持与反馈邮箱：<a href="mailto:ljx979061854@gmail.com">ljx979061854@gmail.com</a></p>
+      </section>
+    </div>
+
+    <div data-lang="en">
+      <h1>Support &amp; FAQ</h1>
+      <p class="lead">Need help or have feedback about NextSet? Email us at <a href="mailto:ljx979061854@gmail.com">ljx979061854@gmail.com</a>—we typically respond within 1 to 2 business days.</p>
+
+      <section>
+        <h2>How do I switch the app language or weight unit (kg / lb)?</h2>
+        <p>NextSet follows your device language automatically (Simplified Chinese on Chinese devices, English everywhere else). You can override the language anytime from the top-right corner of the Welcome screen or under Profile → Language (System / 简体中文 / English) without restarting. Weight units (kg or lb) can be toggled anytime in Profile.</p>
+      </section>
+
+      <section>
+        <h2>Does NextSet work offline in basement gyms with poor reception?</h2>
+        <p>Yes. After signing in once, your workout plans, set-by-set weight and rep logs, and rest timers are saved directly on your device first. You can complete your entire workout offline and sync to your account once connectivity returns.</p>
+      </section>
+
+      <section>
+        <h2>How do I identify an unfamiliar gym machine?</h2>
+        <p>Tap Snap Machine on the Today tab or inside the exercise picker to take a single photo of the station. NextSet matches the equipment to eligible movement variations complete with 3D anatomical muscle highlights and full-speed movement breakdowns.</p>
+      </section>
+
+      <section>
+        <h2>How do I import my previous workout history from another app or spreadsheet?</h2>
+        <p>Go to Profile → Import Workout History, select your exported file or workout summary text, and verify the parsed sessions day by day before saving. Imported batches remain separate from manual logs and can be rolled back in one tap under Stats → History → Imported Logs.</p>
+      </section>
+
+      <section>
+        <h2>How do I adjust individual set weights or mark warm-up, drop, and failure sets?</h2>
+        <p>Tap any exercise in the Plan tab or during an active session to expand all sets. Tap a set row to dial in weight, reps, or set type inline (Set 1 supports Warm-up; subsequent sets support Working, Drop, or Failure).</p>
+      </section>
+
+      <section>
+        <h2>How do I connect or disconnect Apple Health and Apple Watch?</h2>
+        <p>Open Profile → Apple Health &amp; Watch and grant read/write permissions in the iOS prompt to view average/peak heart rate and active calories in your workout summary and close your Activity rings. You can turn off ring sync or disconnect anytime on the same screen.</p>
+      </section>
+
+      <section>
+        <h2>How do I export my workout data, clear local data, or delete my account?</h2>
+        <p>Open Profile → Account &amp; Data: tap Export Workout Logs to save all sessions as a CSV file; tap Clear Local Data to wipe on-device logs; or tap Delete Account to erase all local data and permanently delete your cloud account and synced records.</p>
+      </section>
+
+      <section>
+        <h2>Contact Developer</h2>
+        <p>Studio / Developer: Skylake Lab (Jixuan Liu)</p>
+        <p>Support Email: <a href="mailto:ljx979061854@gmail.com">ljx979061854@gmail.com</a></p>
+      </section>
+    </div>
 
     <footer>
       <div>
-        <a href="../">首页</a>
-        <a href="../privacy/">隐私政策</a>
-        <a href="../terms/">用户协议</a>
+        <a href="../"><span data-lang="zh">首页</span><span data-lang="en">Home</span></a>
+        <a href="../privacy/"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy</span></a>
+        <a href="../terms/"><span data-lang="zh">用户协议</span><span data-lang="en">Terms</span></a>
+        <a href="mailto:ljx979061854@gmail.com">ljx979061854@gmail.com</a>
       </div>
-      <div>© 2026 Jixuan Liu</div>
+      <div>© 2026 Skylake Lab</div>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("lang-toggle");
+      function applyLang(lang) {
+        root.lang = lang === "en" ? "en" : "zh-CN";
+        if (btn) btn.textContent = lang === "en" ? "中文" : "English";
+        document.title = lang === "en" ? "Support & FAQ — NextSet" : "技术支持 — 轻健 NextSet";
+      }
+      var saved = "";
+      try { saved = localStorage.getItem("nextset_web_lang") || ""; } catch (e) {}
+      var query = new URLSearchParams(window.location.search).get("lang");
+      var initial = query || saved || ((navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en");
+      applyLang(initial);
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var next = root.lang === "en" ? "zh" : "en";
+          try { localStorage.setItem("nextset_web_lang", next); } catch (e) {}
+          applyLang(next);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

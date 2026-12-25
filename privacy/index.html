@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>隐私政策与用户协议 — 轻健 NextSet</title>
-  <meta name="description" content="轻健（NextSet）隐私政策、用户协议与数据删除说明。" />
+  <title>Privacy Policy — NextSet (轻健)</title>
+  <meta name="description" content="NextSet (轻健) Privacy Policy, regional data residency, cloud generation services, and account deletion rights." />
   <style>
     :root {
       --bg: #0B0E14;
@@ -12,7 +12,7 @@
       --muted: #A2AAB8;
       --subtle: #5E6675;
       --line: rgba(255, 255, 255, 0.08);
-      --accent: #F46E49;
+      --accent: #F0592E;
     }
     * { box-sizing: border-box; }
     body {
@@ -23,72 +23,39 @@
       line-height: 1.75;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 48px 24px 88px;
-    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 48px 24px 88px; }
     header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 28px;
-      border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px; padding-bottom: 28px; border-bottom: 1px solid var(--line);
     }
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text);
-      font-size: 18px;
-      font-weight: 600;
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none; color: var(--text); font-size: 18px; font-weight: 600;
     }
-    .brand svg { width: 36px; height: 36px; border-radius: 9px; }
-    nav { display: flex; gap: 20px; font-size: 14px; }
+    .brand svg { width: 36px; height: 36px; border-radius: 9px; flex-shrink: 0; }
+    nav { display: flex; align-items: center; gap: 20px; font-size: 14px; }
     nav a { color: var(--muted); text-decoration: none; }
     nav a:hover { color: var(--text); }
-    h1 {
-      font-size: 30px;
-      font-weight: 600;
-      margin: 40px 0 8px;
-      letter-spacing: -0.02em;
+    .lang-btn {
+      background: transparent; border: 1px solid var(--line); color: var(--muted);
+      font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 6px; cursor: pointer;
     }
-    .meta {
-      font-size: 14px;
-      color: var(--subtle);
-      margin: 0 0 32px;
-    }
-    .doc-divider {
-      margin: 56px 0 16px;
-      padding-top: 40px;
-      border-top: 1px solid var(--line);
-    }
-    h2 {
-      font-size: 18px;
-      font-weight: 600;
-      margin: 28px 0 10px;
-      color: var(--text);
-    }
-    p {
-      margin: 0 0 12px;
-      color: var(--muted);
-      font-size: 15px;
-    }
+    .lang-btn:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.2); }
+    h1 { font-size: 30px; font-weight: 600; margin: 40px 0 8px; letter-spacing: -0.02em; }
+    .meta { font-size: 14px; color: var(--subtle); margin: 0 0 32px; }
+    h2 { font-size: 18px; font-weight: 600; margin: 28px 0 10px; color: var(--text); }
+    p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
     a { color: var(--text); }
     footer {
-      margin-top: 56px;
-      padding-top: 24px;
-      border-top: 1px solid var(--line);
-      font-size: 13px;
-      color: var(--subtle);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
+      margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line);
+      font-size: 13px; color: var(--subtle); display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 12px;
     }
     footer a { color: var(--muted); text-decoration: none; margin-right: 16px; }
+    footer a:hover { color: var(--text); }
+    [data-lang="en"] { display: none; }
+    html[lang="en"] [data-lang="zh"] { display: none; }
+    html[lang="en"] [data-lang="en"] { display: revert; }
   </style>
 </head>
 <body>
@@ -105,94 +72,177 @@
             <rect x="18" y="-19" width="10" height="38" rx="5" fill="#FB7348" />
           </g>
         </svg>
-        <span>轻健 NextSet</span>
+        <span><span data-lang="zh">轻健 NextSet</span><span data-lang="en">NextSet</span></span>
       </a>
       <nav>
-        <a href="../">首页</a>
-        <a href="../terms/">用户协议</a>
-        <a href="../support/">技术支持</a>
+        <a href="../"><span data-lang="zh">首页</span><span data-lang="en">Home</span></a>
+        <a href="../terms/"><span data-lang="zh">用户协议</span><span data-lang="en">Terms</span></a>
+        <a href="../support/"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span></a>
+        <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch language">English</button>
       </nav>
     </header>
 
-    <h1>隐私政策</h1>
-    <p class="meta">生效日期：2026-12-13 ｜ 适用应用：轻健（NextSet，com.skylakelab.nextset）</p>
+    <div data-lang="zh">
+      <h1>隐私政策</h1>
+      <p class="meta">生效日期：2026-12-20 ｜ 适用应用：轻健（NextSet，com.skylakelab.nextset）</p>
 
-    <h2>我们如何保存你的数据</h2>
-    <p>轻健（NextSet）默认把你的数据只保存在本机。开始训练、记录每一组、休息计时与保存训练都在这台设备上完成，全程不需要网络。</p>
-    <p>只有登录并开启同步后，轻健才会向账号云端备份训练记录。</p>
+      <h2>我们如何保存你的数据</h2>
+      <p>使用轻健（NextSet）需要注册并登录所在地区的账号。登录后，训练记录与有氧训练记录默认保存在本机：开始训练、记录每一组、休息计时、有氧计时与保存训练都在这台设备上完成，训练过程中断网也能正常记组与计时。</p>
+      <p>开启云端同步后，轻健会把训练记录与有氧训练记录通过加密连接备份到你所选的服务区。</p>
 
-    <h2>我们会保存哪些信息</h2>
-    <p>训练记录：动作、每组重量与次数、完成时间与训练用时。</p>
-    <p>计划与周日历：你的训练模板、每天的排期、休息日与已完成情况。</p>
-    <p>双人搭子：搭子称呼、双方本周目标与完成次数、本周约定与加油记录。我们不会把你的体重、训练重量或其他身体数据分享给搭子。</p>
-    <p>偏好：训练目标、每周频次、器械条件、示范人物与外观设置。</p>
+      <h2>我们会保存哪些信息</h2>
+      <p>训练记录：动作、每组重量与次数、完成时间与训练用时。</p>
+      <p>有氧训练记录：项目、时长、距离或趟数、档位与强度参数、消耗来源与完成时间。</p>
+      <p>计划与周日历：你的训练模板、每天的排期、休息日与已完成情况。</p>
+      <p>双人搭子：搭子称呼、双方本周目标与完成次数、本周约定与加油记录。我们不会把你的体重、训练重量或其他身体数据分享给搭子。</p>
+      <p>偏好：训练目标、每周频次、器械条件、示范人物、语言与外观设置。</p>
+      <p>身高与体重：由你自愿填写，身高和体重只保存在本机，用于估算首练重量和显示 BMI。不会同步到云端，也不会用于云端训练建议。</p>
 
-    <h2>云端服务</h2>
-    <p>云端服务地址为 api-nextset.skylakelab.com，用于账号登录、权益查询与注销。开启同步后，可在多台设备间同步训练记录。计划、周日历、搭子记录与偏好保留在本机。</p>
-    <p>训练记录通过加密连接同步。关闭同步不会删除已上传的记录。</p>
+      <h2>云端服务</h2>
+      <p>云端服务分为两个地区：中国大陆使用 api-nextset.skylakelab.cn，海外使用 api-nextset.skylakelab.com。登录前可以选择地区，登录后账号与数据只在所选地区保存和处理，两个地区互不相通，动作示范视频也从所选地区读取。</p>
+      <p>云端服务用于账号登录、权益查询与注销。开启同步后，可在多台设备间同步训练记录与有氧训练记录。计划、周日历、搭子记录与偏好保留在本机。</p>
+      <p>训练记录通过加密连接同步。关闭同步不会删除已上传的记录。</p>
 
-    <h2>Apple 健康与手表数据</h2>
-    <p>只有当你主动点按「连接 Apple 健康」并在系统界面中允许后，我们才会读取你每次训练时段内的心率、活动消耗与体能训练记录，用来在训练报告中显示平均心率、最高心率与消耗，并避免重复记录同一场训练。</p>
-    <p>连接后「同步训练到健身圆环」默认开启，可以随时单独关闭。开启时，完成训练后我们会把这次力量训练的起止时间写入 Apple 健康；如写入时检测到同一时段已有其他体能训练记录，将自动跳过以避免重复记录，我们也不会写入任何估算的消耗。</p>
-    <p>这些健康数据只保存在本机，不会上传到我们的云端服务器，不会出现在导出的训练记录里，也不会用于广告或提供给任何第三方。</p>
-    <p>你可以随时在「我的 → Apple 健康与 Watch」中关闭连接，或在系统设置中更改允许的范围。训练报告中的心率与消耗在打开时从本机的 Apple 健康读取，我们不会另外存储；清除本机数据不会改动 Apple 健康中的内容，注销账号还会同时关闭连接。已经写入 Apple 健康的训练由你在「健康」应用中管理。</p>
+      <h2>云端训练建议</h2>
+      <p>云端训练建议默认关闭。只有登录后由你本人同意，并主动点按获取建议时，才会发送当前排课选项、可选动作、脱敏后的组次摘要，以及你在现场调整里填写的简短说明。发送内容不含姓名、账号、邮箱、手机号、身高、体重与 Apple 健康数据，请不要在说明里填写个人信息。</p>
+      <p>生成建议时，我们会委托所在地区的生成服务处理上述内容：中国大陆由深度求索（DeepSeek）或阿里云通义千问等已完成生成式人工智能服务备案的合规服务商在境内处理，海外由 OpenAI 或 Google Gemini 处理。</p>
+      <p>所有生成结果的底部都带有明确的合成标识，仅作一般健身训练参考，不构成医疗建议、诊断或康复方案。如发现生成内容不准确或不当，可以直接点按生成结果旁的「反馈」提交，我们会核查处理。反馈只记录场景、原因与你自愿填写的简短说明，注销账号时一并删除。</p>
+      <p>你可以随时在「我的 → 账号与数据」中关闭。关闭后，本机排课、复盘与换动作照常可用。</p>
 
-    <h2>我们不会做的事</h2>
-    <p>不出售你的个人信息，不用于广告画像，不与第三方共享你的训练与身体数据。</p>
-    <p>不读取通讯录、相册或位置信息。</p>
+      <h2>拍器械找动作</h2>
+      <p>仅在你主动拍摄或选择单张器械照片时，用于当次器械识别，帮你找到对应的动作。首次使用前会单独征求你的同意，登录或使用其他功能都不代表同意。</p>
+      <p>照片经加密连接发送给所在地区受委托的云端服务商识别：中国大陆由深度求索（DeepSeek）或阿里云百炼在境内处理，海外由 Google 或 OpenAI 处理。我们的服务器只在处理这一次请求时转发，不保存照片；受托服务商对数据的处理以其公开条款为准。</p>
+      <p>照片在你的设备上缩小，并去掉拍摄位置、时间与机型等信息后才会发送；不会存入系统相册或应用文件，也不会附带你的训练记录、身体数据与账号资料。请只拍摄器械，避开周围他人。</p>
+      <p>为方便再次查看，最近认出的器械名称会保留在本机，最多 10 个，不含照片；清除本机数据或注销账号时一并删除。</p>
+      <p>你可以随时在「我的 → 账号与数据」中关闭「器械照片识别授权」。关闭后，搜索与其他训练功能照常可用。</p>
 
-    <h2 id="account-deletion">你可以随时管理自己的数据（含账号注销指引）</h2>
-    <p>导出本机记录：在「我的 → 账号与数据」中把全部训练记录导出为表格，经系统分享面板由你决定保存或发送到哪里。</p>
-    <p>清除本机数据：二次确认后清空本机的训练记录、计划与周日历、搭子记录，不可恢复。云端和 Apple 健康中的记录保留。</p>
-    <p>注销账号：在应用内打开「我的 → 账号与数据 → 注销账号」，二次确认后清除本机全部数据（含偏好）并回到首次使用状态；已登录云端账号时同时向云端提交注销请求，云端数据随之删除。如你已卸载应用且需要协助核实或删除云端账号数据，也可使用注册邮箱发送邮件至 <a href="mailto:ljx979061854@gmail.com">ljx979061854@gmail.com</a> 申请处理。</p>
+      <h2>整理外部训练记录</h2>
+      <p>仅在你主动选择文件或粘贴文字、并单独同意后，用于把以前的训练记录整理成轻健能显示的样子。表格类内容只发送栏目名称、行数、动作与器械名称以及少量取值样例，备注、个人档案、体重与心率等身体数据只发送栏目名称，不发送内容；文字日记会先在你的设备上去掉手机号、邮箱、证件号等联系方式，再发送全文，请不要在其中保留不希望外发的内容。</p>
+      <p>整理时，上述内容经加密连接发送给所在地区受委托的云端服务商：中国大陆由深度求索（DeepSeek）或阿里云通义千问在境内处理，海外由 OpenAI 或 Google Gemini 处理。我们的服务器只在处理这一次请求时转发，不保存内容；受托服务商对数据的处理以其公开条款为准。</p>
+      <p>整理结果先给你预览，由你确认后才会导入。导入的记录只保存在这台设备上，不会同步到云端，也不会用于云端训练建议；历史体重只有在你勾选后才会保存，同样只存本机，不会改动你当前填写的体重。</p>
+      <p>没有整理完的内容会暂存在本机，方便下次接着做，导入完成或你选择不要时删除。你可以随时在「数据 → 记录 → 导入记录」中整批撤回；清除本机数据或注销账号时一并删除。</p>
+      <p>你可以随时在「我的 → 账号与数据」中关闭「整理外部训练记录授权」。关闭后，已导入的记录与其他功能照常可用。</p>
 
-    <h2>未成年人</h2>
-    <p>训练计划面向 18 岁以上的成年人。未满 18 周岁的用户，请在监护人的陪同与同意下使用本应用。</p>
+      <h2>Apple 健康与手表数据</h2>
+      <p>只有当你主动点按「连接 Apple 健康」并在系统界面中允许后，我们才会读取你每次训练时段内的心率、活动消耗与体能训练记录，用来在训练报告中显示平均心率、最高心率与消耗，并避免重复记录同一场训练。</p>
+      <p>连接后「同步训练到健身圆环」默认开启，可以随时单独关闭。开启时，完成力量训练或有氧训练后，我们会把这次训练的起止时间写入 Apple 健康；如写入时检测到同一时段已有其他体能训练记录，将自动跳过以避免重复记录，我们也不会写入任何估算的消耗。</p>
+      <p>这些健康数据只保存在本机，不会上传到我们的云端服务器，不会出现在导出的训练记录里，也不会用于广告或提供给任何第三方。为在有氧训练明细中显示，从 Apple 健康读取的心率与活动消耗只保存在本机的系统临时缓存目录，不进入设备的系统云备份；空间紧张时系统可能清理，之后会重新从 Apple 健康读取。</p>
+      <p>你可以随时在「我的 → Apple 健康与 Watch」中关闭连接，或在系统设置中更改允许的范围。力量训练报告中的心率与消耗在打开时从本机的 Apple 健康读取，我们不会另外存储；清除本机数据不会改动 Apple 健康中的内容，注销账号还会同时关闭连接。已经写入 Apple 健康的训练由你在「健康」应用中管理。</p>
 
-    <h2>政策更新与联系我们</h2>
-    <p>本政策如有更新，我们会在应用内更新正文并标注新的生效日期；重大变化会在你下次打开应用时提示。</p>
-    <p>如对本政策有任何疑问，可通过开发者邮箱 <a href="mailto:ljx979061854@gmail.com">ljx979061854@gmail.com</a> 与我们联系。</p>
+      <h2>我们不会做的事</h2>
+      <p>不出售你的个人信息，不用于广告画像。除「云端训练建议」「拍器械找动作」与「整理外部训练记录」三节写明的委托处理外，不与第三方共享你的数据。</p>
+      <p>不读取通讯录与位置信息，也不浏览你的相册：选择照片时由系统的照片选择器打开，我们只能拿到你选中的那一张；选择文件时同样只能读取你选中的那一个。</p>
 
-    <div class="doc-divider" id="terms">
-      <h1>用户协议</h1>
-      <p class="meta">生效日期：2026-12-13</p>
+      <h2>你可以随时管理自己的数据</h2>
+      <p>导出本机记录：在「我的 → 账号与数据」中把全部训练记录导出为表格，经系统分享面板由你决定保存或发送到哪里。</p>
+      <p>清除本机数据：二次确认后清空本机的训练记录（含导入的记录）、计划与周日历、搭子记录，不可恢复。云端和 Apple 健康中的记录保留。</p>
+      <p>注销账号：二次确认后清除本机全部数据（含偏好）并回到首次使用状态；已登录云端账号时同时向云端提交注销请求，云端数据随之删除。</p>
+
+      <h2>未成年人</h2>
+      <p>训练计划面向 18 岁以上的成年人。未满 18 周岁的用户，请在监护人的陪同与同意下使用本应用。</p>
+
+      <h2>政策更新与联系我们</h2>
+      <p>本政策如有更新，我们会在应用内更新正文并标注新的生效日期；重大变化会在你下次打开应用时提示。</p>
+      <p>如对本政策有任何疑问，可通过应用商店页面公示的开发者联系方式或发送邮件至 <a href="mailto:ljx979061854@gmail.com">ljx979061854@gmail.com</a> 与我们联系。</p>
     </div>
 
-    <h2>协议范围</h2>
-    <p>本协议约定你与轻健（NextSet）之间关于使用本应用的权利与义务。开始使用即表示你已阅读并同意本协议与《隐私政策》。</p>
+    <div data-lang="en">
+      <h1>Privacy Policy</h1>
+      <p class="meta">Effective Date: 2026-12-20 ｜ Application: NextSet (com.skylakelab.nextset)</p>
 
-    <h2>服务内容</h2>
-    <p>轻健提供训练计划编排、周日历排期、训练记录、动作示范与双人搭子等功能。</p>
-    <p>默认在本机离线使用；基础跨设备训练记录云端同步在你登录云端账号后提供。</p>
+      <h2>How We Store Your Data</h2>
+      <p>Using NextSet requires registering and signing in to an account in your selected service region. Once signed in, your strength and cardio workout logs are stored locally on your device by default: starting a session, logging sets, running rest timers, tracking cardio, and saving workouts all happen on-device and work normally without an internet connection.</p>
+      <p>When you enable cloud sync, NextSet backs up your strength and cardio workout logs over an encrypted connection to your chosen service region.</p>
 
-    <h2>健康与安全</h2>
-    <p>应用中的动作示范、训练建议与计划内容仅供一般健身参考，不构成医疗建议、诊断或治疗方案。</p>
-    <p>训练计划面向 18 岁以上的成年人。如你有伤病、慢性疾病或身体不适，请先咨询医生或专业教练；训练中出现疼痛、头晕等情况请立即停止。</p>
+      <h2>What Information We Store</h2>
+      <p>Strength logs: exercises, weight and reps per set, completion timestamps, and session duration.</p>
+      <p>Cardio logs: modality, duration, distance or laps, resistance/incline settings, calorie source, and completion timestamps.</p>
+      <p>Plans and weekly calendar: your workout templates, daily schedule, rest days, and completion status.</p>
+      <p>Workout partner (Duo): partner nickname, weekly goals and completed sessions for both sides, weekly pledge, and encouragement notes. We never share your body weight, lifting loads, or other physical metrics with a partner.</p>
+      <p>Preferences: training goal, weekly frequency, available equipment, demo model, language, and appearance settings.</p>
+      <p>Height and body weight: entered voluntarily and stored strictly on your device to estimate starting weights and calculate BMI. They are never synced to the cloud or sent to cloud training suggestions.</p>
 
-    <h2>账号与数据</h2>
-    <p>你对自己的训练数据拥有完整的控制权：可以随时导出本机记录、清除本机数据或注销账号。</p>
-    <p>注销后本机数据不可恢复；已登录云端账号时，云端数据将按注销流程删除。</p>
+      <h2>Cloud Services and Regional Isolation</h2>
+      <p>Cloud services operate in two completely separate regions: Mainland China uses api-nextset.skylakelab.cn, and Global (outside Mainland China) uses api-nextset.skylakelab.com. You can choose your region before signing in; once signed in, your account and data are stored and processed exclusively within that region, and exercise demonstration videos are delivered from the same region.</p>
+      <p>Cloud services handle authentication, entitlement checks, and account deletion. When sync is enabled, strength and cardio workout logs sync across your devices. Workout templates, weekly calendars, partner notes, and preferences remain on your device.</p>
+      <p>Workout logs sync over encrypted connections. Turning off sync stops future uploads without deleting records already backed up.</p>
 
-    <h2>使用规范</h2>
-    <p>请勿利用本应用从事违法活动，请勿干扰或破坏服务的正常运行。</p>
-    <p>双人搭子的约定仅限生活小事，不涉及任何金钱往来。</p>
+      <h2>Cloud Training Suggestions</h2>
+      <p>Cloud training suggestions are turned off by default. Only after you sign in, grant explicit consent, and actively request a suggestion do we send your session parameters, eligible exercise IDs, de-identified set summaries, and any brief note you enter for an on-the-spot adjustment. Outbound payloads never include your name, account ID, email, phone number, height, body weight, or Apple Health data. Please do not enter personal information in adjustment notes.</p>
+      <p>To generate suggestions, we engage processors in your selected region: in Mainland China, requests are processed domestically by registered generative service providers (DeepSeek or Alibaba Cloud Qwen); in the Global region, requests are processed by OpenAI or Google Gemini.</p>
+      <p>Every generated suggestion carries a clear disclosure label at the bottom and is provided solely for general workout reference—not medical advice, diagnosis, or rehabilitation guidance. If a suggestion appears inaccurate or inappropriate, tap Feedback next to it so we can review; feedback records only the scene, reason tag, and optional short note, and is deleted if you delete your account.</p>
+      <p>You can disable this feature anytime under Profile → Account &amp; Data. Local planning, session summaries, and exercise swaps continue to work normally.</p>
 
-    <h2>服务变更与终止</h2>
-    <p>我们可能根据产品发展调整或优化部分功能，并会在应用内提前告知。你可以随时停止使用并注销账号。</p>
+      <h2>Equipment Photo Lookup</h2>
+      <p>Used solely when you actively snap or pick a single photo of gym equipment to identify matching exercises for that request. Separate explicit consent is requested before first use; signing in or using other features does not imply consent.</p>
+      <p>The photo is sent over an encrypted connection to a regional cloud processor for recognition: DeepSeek or Alibaba Cloud Bailian within Mainland China, or Google or OpenAI in the Global region. Our server forwards the image solely during that request and never stores the photo; processing by the delegated provider is governed by its published terms.</p>
+      <p>Before leaving your device, the photo is resized and stripped of location, timestamp, and device metadata. It is never saved to your photo library or app storage, nor linked to your workout logs, body metrics, or account profile. Please photograph only gym equipment and avoid capturing other people.</p>
+      <p>For quick access, up to 10 recently recognized equipment station names (without photos) are kept locally on your device and deleted when you clear local data or delete your account.</p>
+      <p>You can revoke Equipment Photo Lookup consent anytime under Profile → Account &amp; Data.</p>
 
-    <h2>协议更新与联系我们</h2>
-    <p>本协议如有更新，我们会在应用内更新正文并标注新的生效日期。</p>
-    <p>如有任何疑问，可通过开发者邮箱 <a href="mailto:ljx979061854@gmail.com">ljx979061854@gmail.com</a> 与我们联系。</p>
+      <h2>External Workout History Import</h2>
+      <p>Used solely when you actively pick a file or paste text—and grant separate consent—to organize past workout logs into NextSet. For structured spreadsheets, only column headers, row counts, exercise/equipment names, and a small number of sample cells are sent (personal notes, body weight, and heart-rate values are never sent—only their column headers); for free-text logs, phone numbers, email addresses, and government ID patterns are masked on your device before sending. Please remove any personal details you do not wish to transmit.</p>
+      <p>During import parsing, the content above is transmitted over an encrypted connection to your region's processor (DeepSeek or Alibaba Cloud Qwen in Mainland China; OpenAI or Google Gemini in the Global region). Our server forwards the request without storing the uploaded content; processing by the delegated provider is governed by its published terms.</p>
+      <p>Parsed entries are shown for your review before anything is saved. Imported logs stay strictly on your device and are neither synced to the cloud nor sent to cloud training suggestions; historical body-weight entries are saved locally only if you check that option and do not overwrite your current profile weight.</p>
+      <p>Unfinished import drafts are cached locally so you can resume later, and are removed once imported or discarded. You can roll back any imported batch anytime under Stats → History → Imported Logs; clearing local data or deleting your account removes them as well.</p>
+      <p>You can revoke External History Import consent anytime under Profile → Account &amp; Data.</p>
+
+      <h2>Apple Health and Watch Data</h2>
+      <p>Only when you actively tap Connect Apple Health and grant permission in the system sheet do we read heart rate, active energy, and workout intervals during your training sessions—used to display average/peak heart rate and active calories in your session summary and prevent duplicate workout entries.</p>
+      <p>Once connected, Sync Workouts to Activity Rings is enabled by default and can be toggled off separately. When enabled, completing a strength or cardio session writes the session start and end times to Apple Health (automatically skipped if an overlapping workout already exists, and never writing estimated calories).</p>
+      <p>Health data remains exclusively on your device: it is never uploaded to our servers, excluded from CSV exports, and never used for advertising or shared with third parties. To display cardio detail metrics, heart rate and active energy read from Apple Health are cached only in the system temporary cache folder (excluded from system cloud backups) and re-read from Apple Health if purged by the OS.</p>
+      <p>You can disconnect anytime under Profile → Apple Health &amp; Watch or adjust permissions in iOS Settings. Clearing local app data does not alter data inside Apple Health, and deleting your account also turns off the Health connection.</p>
+
+      <h2>What We Never Do</h2>
+      <p>We never sell your personal information or build advertising profiles. Aside from the delegated regional processing explicitly described under Cloud Training Suggestions, Equipment Photo Lookup, and External Workout History Import, we do not share your data with third parties.</p>
+      <p>We never access your contacts or location, nor browse your photo library: photos and import files are opened via the system picker, granting access only to the single item you select.</p>
+
+      <h2>Managing and Deleting Your Data</h2>
+      <p>Export local logs: under Profile → Account &amp; Data, export all workout records as a CSV spreadsheet via the system share sheet.</p>
+      <p>Clear local data: after confirmation, permanently erase on-device workout logs (including imported logs), plans, weekly calendar, and partner notes while leaving cloud backups and Apple Health records intact.</p>
+      <p>Delete account: after confirmation, erase all local data (including preferences), reset the app to its initial state, and submit an immediate account and cloud-data deletion request for your signed-in account.</p>
+
+      <h2>Minors</h2>
+      <p>Training programs are designed for adults aged 18 and older. Users under 18 should use this application only with the supervision and consent of a parent or legal guardian.</p>
+
+      <h2>Policy Updates and Contact</h2>
+      <p>When this policy is updated, we update the full text in the app with a new effective date and notify you upon next launch for material changes.</p>
+      <p>For any privacy questions, contact us via the developer contact listed on our App Store / Google Play store page or email <a href="mailto:ljx979061854@gmail.com">ljx979061854@gmail.com</a>.</p>
+    </div>
 
     <footer>
       <div>
-        <a href="../">首页</a>
-        <a href="../terms/">用户协议</a>
-        <a href="../support/">技术支持</a>
+        <a href="../"><span data-lang="zh">首页</span><span data-lang="en">Home</span></a>
+        <a href="../terms/"><span data-lang="zh">用户协议</span><span data-lang="en">Terms</span></a>
+        <a href="../support/"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span></a>
         <a href="mailto:ljx979061854@gmail.com">ljx979061854@gmail.com</a>
       </div>
-      <div>© 2026 Jixuan Liu</div>
+      <div>© 2026 Skylake Lab</div>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("lang-toggle");
+      function applyLang(lang) {
+        root.lang = lang === "en" ? "en" : "zh-CN";
+        if (btn) btn.textContent = lang === "en" ? "中文" : "English";
+        document.title = lang === "en" ? "Privacy Policy — NextSet" : "隐私政策 — 轻健 NextSet";
+      }
+      var saved = "";
+      try { saved = localStorage.getItem("nextset_web_lang") || ""; } catch (e) {}
+      var query = new URLSearchParams(window.location.search).get("lang");
+      var initial = query || saved || ((navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en");
+      applyLang(initial);
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var next = root.lang === "en" ? "zh" : "en";
+          try { localStorage.setItem("nextset_web_lang", next); } catch (e) {}
+          applyLang(next);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

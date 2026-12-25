@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>用户协议 — 轻健 NextSet</title>
-  <meta name="description" content="轻健（NextSet）用户协议与使用条款。" />
+  <title>Terms of Service — NextSet (轻健)</title>
+  <meta name="description" content="NextSet (轻健) Terms of Service, subscription billing terms, and safety guidelines." />
   <style>
     :root {
       --bg: #0B0E14;
@@ -18,23 +18,28 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Helvetica Neue", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
       line-height: 1.75;
       -webkit-font-smoothing: antialiased;
     }
     .wrap { max-width: 720px; margin: 0 auto; padding: 48px 24px 88px; }
     header {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 16px; padding-bottom: 28px; border-bottom: 1px solid var(--line);
+      flex-wrap: wrap; gap: 16px; padding-bottom: 28px; border-bottom: 1px solid var(--line);
     }
     .brand {
       display: flex; align-items: center; gap: 12px;
       text-decoration: none; color: var(--text); font-size: 18px; font-weight: 600;
     }
-    .brand svg { width: 36px; height: 36px; border-radius: 9px; }
-    nav { display: flex; gap: 20px; font-size: 14px; }
+    .brand svg { width: 36px; height: 36px; border-radius: 9px; flex-shrink: 0; }
+    nav { display: flex; align-items: center; gap: 20px; font-size: 14px; }
     nav a { color: var(--muted); text-decoration: none; }
     nav a:hover { color: var(--text); }
+    .lang-btn {
+      background: transparent; border: 1px solid var(--line); color: var(--muted);
+      font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 6px; cursor: pointer;
+    }
+    .lang-btn:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.2); }
     h1 { font-size: 30px; font-weight: 600; margin: 40px 0 8px; letter-spacing: -0.02em; }
     .meta { font-size: 14px; color: var(--subtle); margin: 0 0 32px; }
     h2 { font-size: 18px; font-weight: 600; margin: 28px 0 10px; color: var(--text); }
@@ -46,6 +51,10 @@
       justify-content: space-between; gap: 12px;
     }
     footer a { color: var(--muted); text-decoration: none; margin-right: 16px; }
+    footer a:hover { color: var(--text); }
+    [data-lang="en"] { display: none; }
+    html[lang="en"] [data-lang="zh"] { display: none; }
+    html[lang="en"] [data-lang="en"] { display: revert; }
   </style>
 </head>
 <body>
@@ -62,48 +71,133 @@
             <rect x="18" y="-19" width="10" height="38" rx="5" fill="#FB7348" />
           </g>
         </svg>
-        <span>轻健 NextSet</span>
+        <span><span data-lang="zh">轻健 NextSet</span><span data-lang="en">NextSet</span></span>
       </a>
       <nav>
-        <a href="../">首页</a>
-        <a href="../privacy/">隐私政策</a>
-        <a href="../support/">技术支持</a>
+        <a href="../"><span data-lang="zh">首页</span><span data-lang="en">Home</span></a>
+        <a href="../privacy/"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy</span></a>
+        <a href="../support/"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span></a>
+        <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch language">English</button>
       </nav>
     </header>
 
-    <h1>用户协议</h1>
-    <p class="meta">生效日期：2026-12-13 ｜ 适用应用：轻健（NextSet，com.skylakelab.nextset）</p>
+    <div data-lang="zh">
+      <h1>用户协议</h1>
+      <p class="meta">生效日期：2026-12-20 ｜ 适用应用：轻健（NextSet，com.skylakelab.nextset）</p>
 
-    <h2>协议范围</h2>
-    <p>本协议约定你与轻健（NextSet）之间关于使用本应用的权利与义务。开始使用即表示你已阅读并同意本协议与《隐私政策》。</p>
+      <h2>协议范围</h2>
+      <p>本协议约定你与轻健（NextSet）之间关于使用本应用的权利与义务。开始使用即表示你已阅读并同意本协议与《隐私政策》。</p>
 
-    <h2>服务内容与订阅说明</h2>
-    <p>轻健提供训练计划编排、周日历排期、训练记录、动作示范与双人搭子等功能。默认在本机离线使用；基础跨设备训练记录云端同步在你登录账号后免费提供。</p>
-    <p>可选的 Pro 订阅（月度、季度、半年、年度）通过 Apple App Store 或 Google Play 结算与管理。符合商店试用资格的用户在首次订阅年度方案时可享有 7 天免费试用；如需取消自动续费，请在当前计费周期结束至少 24 小时前前往对应应用商店的订阅管理中关闭。会员到期或取消绝不影响既有训练记录的查看、跨设备同步、导出或账号注销。</p>
+      <h2>服务内容与订阅说明</h2>
+      <p>轻健提供训练计划编排、周日历排期、力量与有氧训练记录、动作示范、双人搭子、云端训练建议、拍器械找动作与整理外部训练记录等功能。</p>
+      <p>使用轻健需要注册并登录所在地区的账号。登录后训练记录默认保存在本机，训练过程中断网也能正常记录；云端同步、云端训练建议、拍器械找动作与整理外部训练记录需要联网，并在你开启后提供。</p>
+      <p>可选的 Pro 订阅（月度、季度、半年、年度）通过 Apple App Store 或 Google Play 结算与管理。符合商店试用资格的用户在首次订阅年度方案时可享有 7 天免费试用；如需取消自动续费，请在当前计费周期结束至少 24 小时前前往对应应用商店的订阅管理中关闭。会员到期或取消绝不影响既有训练记录的查看、跨设备同步、导出或账号注销。</p>
 
-    <h2>健康与安全</h2>
-    <p>应用中的动作示范、训练建议与计划内容仅供一般健身参考，不构成医疗建议、诊断或治疗方案。</p>
-    <p>训练计划面向 18 岁以上的成年人。如你有伤病、慢性疾病或身体不适，请先咨询医生或专业教练；训练中出现疼痛、头晕等情况请立即停止。</p>
+      <h2>云端训练建议</h2>
+      <p>云端训练建议由所在地区的生成服务产生，结果底部带有明确的合成标识，仅供一般健身训练参考，不构成医疗建议、诊断或康复方案，请结合自身情况判断后再采用。</p>
+      <p>请不要在填写的说明里输入姓名、联系方式等个人信息，也不要输入与训练无关或违法的内容。发现生成内容不准确、可能引起不适或不当时，可以点按结果旁的「反馈」提交，我们会核查处理。</p>
 
-    <h2>账号与数据</h2>
-    <p>你对自己的训练数据拥有完整的控制权：可以随时导出本机记录、清除本机数据或注销账号。</p>
-    <p>注销后本机数据不可恢复；已登录云端账号时，云端数据将按注销流程删除。</p>
+      <h2>拍器械找动作</h2>
+      <p>识别结果按照片判断，可能不准确，请在开始训练前自行核对器械与动作。请只拍摄器械，遵守所在场馆的拍摄规定，不要拍摄他人。</p>
 
-    <h2>使用规范</h2>
-    <p>请勿利用本应用从事违法活动，请勿干扰或破坏服务的正常运行。双人搭子的约定仅限生活小事，不涉及任何金钱往来。</p>
+      <h2>整理外部训练记录</h2>
+      <p>整理结果由程序与云端服务协助得出，可能有遗漏或对应错误，请在预览中核对重量、次数与动作后再导入。请只导入你本人的训练记录。</p>
 
-    <h2>协议更新与联系我们</h2>
-    <p>本协议如有更新，我们会在应用内更新正文并标注新的生效日期。如有任何疑问，可通过开发者邮箱 <a href="mailto:ljx979061854@gmail.com">ljx979061854@gmail.com</a> 与我们联系。</p>
+      <h2>健康与安全</h2>
+      <p>应用中的动作示范、训练建议与计划内容仅供一般健身参考，不构成医疗建议、诊断或治疗方案。</p>
+      <p>训练计划面向 18 岁以上的成年人。如你有伤病、慢性疾病或身体不适，请先咨询医生或专业教练；训练中出现疼痛、头晕等情况请立即停止。</p>
+
+      <h2>账号与数据</h2>
+      <p>你对自己的训练数据拥有完整的控制权：可以随时导出本机记录、清除本机数据或注销账号。</p>
+      <p>注销后本机数据不可恢复；已登录云端账号时，云端数据将按注销流程删除。</p>
+
+      <h2>使用规范</h2>
+      <p>请勿利用本应用从事违法活动，请勿干扰或破坏服务的正常运行。</p>
+      <p>双人搭子的约定仅限生活小事，不涉及任何金钱往来。</p>
+
+      <h2>服务变更与终止</h2>
+      <p>我们可能根据产品发展调整或优化部分功能，并会在应用内提前告知。你可以随时停止使用并注销账号。</p>
+
+      <h2>协议更新与联系我们</h2>
+      <p>本协议如有更新，我们会在应用内更新正文并标注新的生效日期。</p>
+      <p>如有任何疑问，可通过应用商店页面公示的开发者联系方式或发送邮件至 <a href="mailto:ljx979061854@gmail.com">ljx979061854@gmail.com</a> 与我们联系。</p>
+    </div>
+
+    <div data-lang="en">
+      <h1>Terms of Service</h1>
+      <p class="meta">Effective Date: 2026-12-20 ｜ Application: NextSet (com.skylakelab.nextset)</p>
+
+      <h2>Scope of Agreement</h2>
+      <p>These Terms govern your access to and use of NextSet. By using NextSet, you confirm that you have read and agreed to these Terms and our Privacy Policy.</p>
+
+      <h2>Services and Subscriptions</h2>
+      <p>NextSet provides workout plan building, weekly calendar scheduling, strength and cardio session logging, exercise demonstrations, workout partner check-ins (Duo), cloud training suggestions, equipment photo lookup, and external workout history import.</p>
+      <p>Using NextSet requires registering and signing in to an account in your selected service region. Once signed in, workout logs are saved locally on your device by default so you can log sets and time rest offline; cloud sync, cloud training suggestions, equipment photo lookup, and external history import require an internet connection and your opt-in.</p>
+      <p>Optional NextSet Pro subscriptions (monthly, quarterly, semi-annual, and annual) are billed and managed through Apple App Store or Google Play. Eligible users may receive a 7-day free trial on their first annual subscription; to avoid renewal charges, cancel at least 24 hours before the end of the current billing period in your store account settings. Expiration or cancellation of Pro never restricts viewing, syncing, exporting, or deleting your existing workout logs.</p>
+
+      <h2>Cloud Training Suggestions</h2>
+      <p>Cloud training suggestions are produced by regional generation services and marked with a disclosure label. They are offered strictly for general fitness reference—not medical advice, diagnosis, or rehabilitation plans. Evaluate suggestions against your own physical condition before adopting them.</p>
+      <p>Do not submit personal contact details, unrelated prompts, or unlawful content in adjustment notes. If a generated suggestion seems inaccurate or unsafe, tap Feedback next to the result so we can investigate.</p>
+
+      <h2>Equipment Photo Lookup</h2>
+      <p>Equipment recognition relies on a single image and may occasionally misidentify stations. Always verify the machine and setup before lifting. Photograph only gym equipment, follow your gym's photography rules, and avoid capturing other people.</p>
+
+      <h2>External Workout History Import</h2>
+      <p>History parsing combines deterministic rules with cloud assistance and may contain omissions or mapping errors. Review weights, reps, and matched exercises in the preview before confirming import, and import only your own training records.</p>
+
+      <h2>Health and Safety Disclaimer</h2>
+      <p>All exercise demonstrations, progression suggestions, and workout templates in NextSet are provided for general fitness information only and do not constitute medical advice, diagnosis, or treatment.</p>
+      <p>Training programs are intended for adults aged 18 and older. Consult a physician or qualified coach before training if you have injuries or medical conditions, and stop immediately if you experience sharp pain, chest discomfort, dizziness, or shortness of breath.</p>
+
+      <h2>Account and Data Control</h2>
+      <p>You retain full ownership and control over your training records: you may export local logs, clear local data, or permanently delete your account at any time inside the app.</p>
+      <p>Cleared local records cannot be recovered; deleting a signed-in account removes your cloud account and synced data in accordance with our deletion process.</p>
+
+      <h2>Acceptable Use</h2>
+      <p>Do not use NextSet for unlawful activities or attempt to disrupt service availability or security.</p>
+      <p>Workout partner pledges are intended solely for light everyday accountability and involve no monetary stakes or financial transactions.</p>
+
+      <h2>Service Changes and Termination</h2>
+      <p>We may refine or update features as NextSet evolves and will provide advance notice in the app for material changes. You may stop using the service and delete your account at any time.</p>
+
+      <h2>Updates and Contact</h2>
+      <p>Updated versions of these Terms will be published inside the app with a revised effective date.</p>
+      <p>For questions regarding these Terms, contact us via the developer contact on our App Store / Google Play listing or email <a href="mailto:ljx979061854@gmail.com">ljx979061854@gmail.com</a>.</p>
+    </div>
 
     <footer>
       <div>
-        <a href="../">首页</a>
-        <a href="../privacy/">隐私政策</a>
-        <a href="../support/">技术支持</a>
+        <a href="../"><span data-lang="zh">首页</span><span data-lang="en">Home</span></a>
+        <a href="../privacy/"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy</span></a>
+        <a href="../support/"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span></a>
         <a href="mailto:ljx979061854@gmail.com">ljx979061854@gmail.com</a>
       </div>
-      <div>© 2026 Jixuan Liu</div>
+      <div>© 2026 Skylake Lab</div>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("lang-toggle");
+      function applyLang(lang) {
+        root.lang = lang === "en" ? "en" : "zh-CN";
+        if (btn) btn.textContent = lang === "en" ? "中文" : "English";
+        document.title = lang === "en" ? "Terms of Service — NextSet" : "用户协议 — 轻健 NextSet";
+      }
+      var saved = "";
+      try { saved = localStorage.getItem("nextset_web_lang") || ""; } catch (e) {}
+      var query = new URLSearchParams(window.location.search).get("lang");
+      var initial = query || saved || ((navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en");
+      applyLang(initial);
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var next = root.lang === "en" ? "zh" : "en";
+          try { localStorage.setItem("nextset_web_lang", next); } catch (e) {}
+          applyLang(next);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
